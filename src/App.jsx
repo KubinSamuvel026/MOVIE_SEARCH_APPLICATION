@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import MovieCard from "./MovieCard";
+import MovieCard from "./moviecard.jsx";
 import "./App.css";
 
 const API_KEY = "344a91ff17fc3c89be3270b88039a5e3";
