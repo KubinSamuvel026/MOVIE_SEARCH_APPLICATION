@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import MovieCard from "./MovieCard";
 import "./App.css";
 
-const API_KEY = "YOUR_TMDB_KEY";
+const API_KEY = "344a91ff17fc3c89be3270b88039a5e3";
 
 const POPULAR_URL =
   `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}`;
@@ -12,7 +12,7 @@ const SEARCH_URL =
 
 const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 
-export default function App() {
+function App() {
   const [movies, setMovies] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -36,9 +36,9 @@ export default function App() {
   return (
     <div className="app">
 
-      {/* NAVBAR */}
       <nav className="navbar">
         <h2>🎬 MovieLand</h2>
+
         <div className="search">
           <input
             type="text"
@@ -46,35 +46,34 @@ export default function App() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
+
           <button onClick={searchMovies}>Search</button>
         </div>
       </nav>
 
-      {/* MOVIES */}
       <div className="container">
         {movies.length > 0 ? (
           movies.map((movie) => (
             <MovieCard key={movie.id} movie={movie} IMAGE_URL={IMAGE_URL} />
           ))
         ) : (
-          <h2 className="empty">No movies found</h2>
+          <h2>No movies found</h2>
         )}
       </div>
 
-      {/* ABOUT */}
       <section className="about">
-        <h2>About MovieLand</h2>
+        <h2>About</h2>
         <p>
-          MovieLand is a movie discovery app built using React and the TMDB API.
-          Search movies, explore trending films, and discover your next favorite movie.
+          MovieLand is a movie discovery app built using React and TMDB API.
         </p>
       </section>
 
-      {/* FOOTER */}
       <footer>
-        <p>Created by Kubin © 2026</p>
+        <p>Created by Kubin</p>
       </footer>
 
     </div>
   );
 }
+
+export default App;
