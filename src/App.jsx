@@ -1,56 +1,80 @@
 import React, { useState, useEffect } from "react";
-
-import MovieCard from "./moviecard";
-import SearchIcon from "./search.svg";
+import MovieCard from "./MovieCard";
 import "./App.css";
 
-const API_URL = "https://api.themoviedb.org/3/movie/popular?api_key=344a91ff17fc3c89be3270b88039a5e3";
+const API_KEY = "YOUR_TMDB_KEY";
 
-const App = () => {
-  const [searchTerm, setSearchTerm] = useState("");
+const POPULAR_URL =
+  `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}`;
+
+const SEARCH_URL =
+  `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=`;
+
+const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
+
+export default function App() {
   const [movies, setMovies] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    searchMovies("Batman");
+    getMovies(POPULAR_URL);
   }, []);
 
-  const searchMovies = async (title) => {
-    const response = await fetch(`${API_URL}&s=${title}`);
-    const data = await response.json();
+  const getMovies = async (url) => {
+    const res = await fetch(url);
+    const data = await res.json();
+    setMovies(data.results);
+  };
 
-    setMovies(data.Search);
+  const searchMovies = () => {
+    if (searchTerm) {
+      getMovies(SEARCH_URL + searchTerm);
+      setSearchTerm("");
+    }
   };
 
   return (
     <div className="app">
-      <h1>MovieLand</h1>
 
-      <div className="search">
-        <input
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Search for movies"
-        />
-        <img
-          src={SearchIcon}
-          alt="search"
-          onClick={() => searchMovies(searchTerm)}
-        />
+      {/* NAVBAR */}
+      <nav className="navbar">
+        <h2>🎬 MovieLand</h2>
+        <div className="search">
+          <input
+            type="text"
+            placeholder="Search movies..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <button onClick={searchMovies}>Search</button>
+        </div>
+      </nav>
+
+      {/* MOVIES */}
+      <div className="container">
+        {movies.length > 0 ? (
+          movies.map((movie) => (
+            <MovieCard key={movie.id} movie={movie} IMAGE_URL={IMAGE_URL} />
+          ))
+        ) : (
+          <h2 className="empty">No movies found</h2>
+        )}
       </div>
 
-      {movies?.length > 0 ? (
-        <div className="container">
-          {movies.map((movie) => (
-            <MovieCard movie={movie} />
-          ))}
-        </div>
-      ) : (
-        <div className="empty">
-          <h2>No movies found</h2>
-        </div>
-      )}
+      {/* ABOUT */}
+      <section className="about">
+        <h2>About MovieLand</h2>
+        <p>
+          MovieLand is a movie discovery app built using React and the TMDB API.
+          Search movies, explore trending films, and discover your next favorite movie.
+        </p>
+      </section>
+
+      {/* FOOTER */}
+      <footer>
+        <p>Created by Kubin © 2026</p>
+      </footer>
+
     </div>
   );
-};
-
-export default App;
+}
