@@ -4,7 +4,7 @@ import MovieCard from "./moviecard";
 import SearchIcon from "./search.svg";
 import "./App.css";
 
-const API_URL = "https://api.themoviedb.org/3/movie/popular?344a91ff17fc3c89be3270b88039a5e3";
+const API_URL = "https://api.themoviedb.org/3/movie/popular?api_key=344a91ff17fc3c89be3270b88039a5e3";
 
 const App = () => {
   const [searchTerm, setSearchTerm] = useState("");
